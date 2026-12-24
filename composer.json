@@ -1,6 +1,6 @@
 {
     "name": "up2dev/stronghold",
-    "description": "API Laravel prête à l'emploi, basée sur Rivet",
+    "description": "A ready-to-use Laravel API starter built on Rivet",
     "type": "project",
     "license": "MIT",
     "require": {
