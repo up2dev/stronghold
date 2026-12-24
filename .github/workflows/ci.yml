@@ -40,6 +40,8 @@ jobs:
       - run: vendor/bin/pint --test
       # What the production image does at start.
       - run: php artisan optimize && php artisan optimize:clear
+        env:
+          CACHE_STORE: file
       - run: php artisan test
       - run: php artisan test
         env:
