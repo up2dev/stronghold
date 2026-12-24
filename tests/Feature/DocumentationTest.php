@@ -15,6 +15,7 @@ class DocumentationTest extends TestCase
             $paths[$path][$method]['requestBody']['content']['application/json']['schema']['properties']
         );
 
+        $this->assertSame('/auth/login', $paths['/auth/login']['post']['summary']);
         $this->assertSame(['login', 'password'], $fields('/auth/login', 'post'));
         $this->assertSame([], $paths['/auth/login']['post']['security']);
 

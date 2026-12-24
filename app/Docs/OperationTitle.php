@@ -5,25 +5,20 @@ namespace App\Docs;
 use Dedoc\Scramble\Contracts\OperationTransformer;
 use Dedoc\Scramble\Support\Generator\Operation;
 use Dedoc\Scramble\Support\RouteInfo;
+use Illuminate\Support\Str;
 
 /**
- * A short title for each route, the comments of Rivet starting with its address.
+ * Names each route by its address. The comment of its method becomes the description.
  */
 class OperationTitle implements OperationTransformer
 {
-    private const array CRUD = [
-        'list' => 'List',
-        'show' => 'Show',
-        'add' => 'Create',
-        'edit' => 'Update',
-        'remove' => 'Delete',
-    ];
-
     public function handle(Operation $operation, RouteInfo $routeInfo): void
     {
-        $title = preg_replace(['/\s+/', '#^[A-Z]+ /\S+( - )?#'], [' ', ''], (string) $operation->summary);
-        $action = $routeInfo->route->getActionMethod();
+        // The comments of Rivet start with the method and the address.
+        $comment = preg_replace(['/\s+/', '#^[A-Z]+ /\S+( - )?#'], [' ', ''], (string) $operation->summary);
 
-        $operation->summary(ucfirst($title) ?: self::CRUD[$action] ?? str($action)->headline()->toString());
+        $operation
+            ->summary(Str::after($routeInfo->route->uri(), 'api'))
+            ->description(trim(ucfirst($comment)."\n\n".$operation->description));
     }
 }
