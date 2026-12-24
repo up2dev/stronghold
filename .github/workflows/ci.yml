@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Every Monday: a dependency may become vulnerable without any commit.
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: stronghold
+          POSTGRES_USER: stronghold
+          POSTGRES_PASSWORD: stronghold
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U stronghold"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.6"
+          extensions: gd, pdo_pgsql
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer audit
+      - run: vendor/bin/pint --test
+      # What the production image does at start.
+      - run: php artisan optimize && php artisan optimize:clear
+      - run: php artisan test
+      - run: php artisan test
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_DATABASE: stronghold
+          DB_USERNAME: stronghold
+          DB_PASSWORD: stronghold
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --target dev .
+      - run: docker build --target prod .

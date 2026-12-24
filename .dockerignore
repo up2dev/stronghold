@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+vendor
+docker-compose.yml
+tests
+storage/app/private/*
+storage/app/public/*
+storage/framework/cache/data/*
+storage/framework/views/*
+storage/logs/*
+*.md
