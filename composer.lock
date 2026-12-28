@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "56b171d9b53a8983e409c3e71b83c6aa",
+    "content-hash": "88787d3d48d9431163ed8cf585622a9b",
     "packages": [
         {
             "name": "brick/math",
@@ -6232,16 +6232,16 @@
         },
         {
             "name": "up2dev/rivet",
-            "version": "v4.2.0",
+            "version": "v4.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/up2dev/rivet.git",
-                "reference": "ece30ceff623897af0933600cd2d54132cc06135"
+                "reference": "0840a1b086fc10adfe7d79aeacdf5a716fd96469"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/up2dev/rivet/zipball/ece30ceff623897af0933600cd2d54132cc06135",
-                "reference": "ece30ceff623897af0933600cd2d54132cc06135",
+                "url": "https://api.github.com/repos/up2dev/rivet/zipball/0840a1b086fc10adfe7d79aeacdf5a716fd96469",
+                "reference": "0840a1b086fc10adfe7d79aeacdf5a716fd96469",
                 "shasum": ""
             },
             "require": {
@@ -6291,10 +6291,10 @@
             "description": "A convention-based CRUD/RBAC foundation for building REST APIs with Laravel",
             "support": {
                 "issues": "https://github.com/up2dev/rivet/issues",
-                "source": "https://github.com/up2dev/rivet/tree/v4.2.0"
+                "source": "https://github.com/up2dev/rivet/tree/v4.3.0"
             },
-            "time": "2026-12-28T07:19:01+00:00",
-            "published-time": "2026-12-28T07:19:07+00:00"
+            "time": "2026-12-28T09:44:55+00:00",
+            "published-time": "2026-12-28T09:45:01+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
