@@ -6232,16 +6232,16 @@
         },
         {
             "name": "up2dev/rivet",
-            "version": "v4.3.1",
+            "version": "v4.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/up2dev/rivet.git",
-                "reference": "66591b9d27f989ead323c77b3ca704fc73b7a5d2"
+                "reference": "ea7dc7a95d46a5aba3821321e244927b31eff091"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/up2dev/rivet/zipball/66591b9d27f989ead323c77b3ca704fc73b7a5d2",
-                "reference": "66591b9d27f989ead323c77b3ca704fc73b7a5d2",
+                "url": "https://api.github.com/repos/up2dev/rivet/zipball/ea7dc7a95d46a5aba3821321e244927b31eff091",
+                "reference": "ea7dc7a95d46a5aba3821321e244927b31eff091",
                 "shasum": ""
             },
             "require": {
@@ -6291,10 +6291,10 @@
             "description": "A convention-based CRUD/RBAC foundation for building REST APIs with Laravel",
             "support": {
                 "issues": "https://github.com/up2dev/rivet/issues",
-                "source": "https://github.com/up2dev/rivet/tree/v4.3.1"
+                "source": "https://github.com/up2dev/rivet/tree/v4.3.2"
             },
-            "time": "2026-12-28T09:53:29+00:00",
-            "published-time": "2026-12-28T09:53:35+00:00"
+            "time": "2026-12-28T10:11:33+00:00",
+            "published-time": "2026-12-28T10:11:39+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
