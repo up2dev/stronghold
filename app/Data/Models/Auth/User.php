@@ -2,13 +2,17 @@
 
 namespace App\Data\Models\Auth;
 
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
+use NotificationChannels\WebPush\HasPushSubscriptions;
 use Rivet\Data\Models\Auth\AccessToken;
 use Rivet\Data\Models\Auth\User as BaseUser;
 
-class User extends BaseUser
+class User extends BaseUser implements HasLocalePreference
 {
+    use HasPushSubscriptions;
+
     protected $fillable = ['email', 'email_verified_at', 'password', 'is_active', 'name', 'surname'];
 
     protected $with = ['roles', 'latestToken'];
@@ -32,6 +36,14 @@ class User extends BaseUser
     public function latestToken(): MorphOne
     {
         return $this->morphOne(AccessToken::class, 'tokenable')->latestOfMany();
+    }
+
+    /**
+     * Language of the pushed notifications.
+     */
+    public function preferredLocale(): ?string
+    {
+        return $this->locale;
     }
 
     /**

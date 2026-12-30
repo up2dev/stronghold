@@ -38,6 +38,7 @@ code of the second factor, the other routes then use the `token` by themselves.
 | Routes | Purpose |
 |---|---|
 | `/api/auth` | Login, profile, forgotten password, two-factor authentication (provided by Rivet) |
+| `/api/auth/notification` | Notifications of the logged-in user: list, reading (`PUT read`), deletion |
 | `/api/user` | Users. `PUT {id}/pwd/renew` sends a password link, `DELETE {id}/2fa` removes the two-factor authentication |
 | `/api/role`, `/api/permission` | Roles and permissions |
 | `/api/route` | Routes of the API and their permission |
@@ -72,6 +73,12 @@ make seed
 `make seed` creates the permissions of the new routes and gives them to the `ADMIN` role. **Without a
 permission, a route is open to any logged-in user**: run this command again after adding routes, in production
 too. `AccessTest` checks that no route is public by mistake.
+
+## Notifications
+
+`$user->notify(new TwoFactorReset);` shows a notification in the bell of the front and on the devices of the user,
+even with the application closed. Adding one, testing and going to production:
+[docs/NOTIFICATIONS.md](docs/NOTIFICATIONS.md).
 
 ## Rules to follow with Rivet
 
@@ -129,6 +136,7 @@ The image serves the API with Apache on port 80, behind an HTTPS reverse proxy. 
 | `APP_KEY` | `php artisan key:generate --show`. Keep it: changing it requires new TOTP enrollments |
 | `APP_URL`, `FRONTEND_URL` | Addresses of the API and of the front |
 | `DB_*`, `MAIL_*` | Database and email server |
+| `VAPID_*` | `php artisan webpush:vapid --show`. Empty: no notification on the devices |
 
 Keep `storage/app` on a volume. At each update, run `php artisan migrate --seed --force`. The scheduled tasks
 need a second container, with the command `php artisan schedule:work`.

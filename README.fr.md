@@ -38,6 +38,7 @@ suffit de saisir le code du second facteur, les autres routes utilisent ensuite 
 | Routes | Rôle |
 |---|---|
 | `/api/auth` | Connexion, profil, mot de passe oublié, double authentification (fournies par Rivet) |
+| `/api/auth/notification` | Notifications de l'utilisateur connecté : liste, lecture (`PUT read`), suppression |
 | `/api/user` | Utilisateurs. `PUT {id}/pwd/renew` envoie un lien de mot de passe, `DELETE {id}/2fa` retire la double authentification |
 | `/api/role`, `/api/permission` | Rôles et permissions |
 | `/api/route` | Routes de l'API et leur permission |
@@ -72,6 +73,12 @@ make seed
 `make seed` crée les permissions des nouvelles routes et les donne au rôle `ADMIN`. **Sans permission,
 une route est ouverte à tout utilisateur connecté** : relancer cette commande après chaque ajout de
 route, en production aussi. `AccessTest` vérifie qu'aucune route n'est publique par oubli.
+
+## Notifications
+
+`$user->notify(new TwoFactorReset);` affiche une notification dans la cloche du front et sur les appareils de
+l'utilisateur, même application fermée. En ajouter une, tester et mettre en production :
+[docs/NOTIFICATIONS.fr.md](docs/NOTIFICATIONS.fr.md).
 
 ## Règles à respecter avec Rivet
 
@@ -132,6 +139,7 @@ de `.env.example`, avec au minimum :
 | `APP_KEY` | `php artisan key:generate --show`. À conserver : la changer oblige à refaire les inscriptions TOTP |
 | `APP_URL`, `FRONTEND_URL` | Adresses de l'API et du front |
 | `DB_*`, `MAIL_*` | Base de données et serveur d'email |
+| `VAPID_*` | `php artisan webpush:vapid --show`. Vide : pas de notification sur les appareils |
 
 Garder `storage/app` sur un volume. À chaque mise à jour, lancer `php artisan migrate --seed --force`. Les
 tâches planifiées ont besoin d'un second conteneur, avec la commande `php artisan schedule:work`.

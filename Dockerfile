@@ -5,7 +5,7 @@ RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends git unzip libjpeg-dev libonig-dev libpng-dev libpq-dev libwebp-dev \
     && docker-php-ext-configure gd --with-jpeg --with-webp \
-    && docker-php-ext-install gd mbstring pdo_pgsql \
+    && docker-php-ext-install bcmath gd mbstring pdo_pgsql \
     && rm -rf /var/lib/apt/lists/*
 
 # Only for the journal (see README.md).
@@ -25,6 +25,9 @@ WORKDIR /app
 
 # ----------------------------------------------------------------- development
 FROM base AS dev
+
+# The user of the host has no home in the container, and tinker writes in it.
+ENV HOME=/tmp
 
 EXPOSE 8000
 CMD ["php", "artisan", "serve", "--host=0.0.0.0"]

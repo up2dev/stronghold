@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Auth\NotificationController;
+use App\Http\Controllers\Auth\PushSubscriptionController;
 use App\Http\Controllers\Auth\UserController;
 use Illuminate\Support\Facades\Route;
 use Rivet\Http\Controllers\Auth\PermissionController;
@@ -16,6 +18,18 @@ use Rivet\Http\Controllers\Storage\MediaController;
 Route::middleware('rivet.auth:sanctum')->group(function () {
     // Replaces the one of Rivet, to validate the profile with the rules of the application.
     Route::put('auth', [UserController::class, 'editProfile'])->middleware('dataValidation:auth.user');
+
+    Route::prefix('auth/notification')->controller(NotificationController::class)->group(function () {
+        Route::get('/', 'list');
+        Route::put('read', 'read');
+        Route::delete('{id}', 'delete')->whereUuid('id');
+        Route::delete('/', 'clear');
+    });
+
+    Route::prefix('auth/notification/push')->controller(PushSubscriptionController::class)->group(function () {
+        Route::get('/', 'key');
+        Route::post('/', 'subscribe')->middleware('dataValidation:auth.pushSubscription');
+    });
 
     Route::prefix('user')->controller(UserController::class)->middleware('dataValidation:auth.user')->group(function () {
         Route::get('/', 'list');

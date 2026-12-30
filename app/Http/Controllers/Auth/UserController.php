@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Data\Models\Auth\User;
+use App\Notifications\TwoFactorReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Rivet\Http\Controllers\Auth\PasswordController;
@@ -41,6 +42,7 @@ class UserController extends BaseUserController
         }
 
         $service->reset($user);
+        $user->notify(new TwoFactorReset);
 
         return $this->respond(trans('user.two_factor_reset'));
     }

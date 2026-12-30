@@ -18,6 +18,7 @@ install: .env ## Première installation : dépendances, clé, base de données
 	docker compose build
 	$(RUN) composer install
 	$(RUN) sh -c 'grep -q "^APP_KEY=base64" .env || php artisan key:generate'
+	$(RUN) sh -c 'grep -q "^VAPID_PUBLIC_KEY=." .env || php artisan webpush:vapid'
 	$(RUN) php artisan migrate --seed --force
 	docker compose up -d
 
